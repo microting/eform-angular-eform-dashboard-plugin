@@ -30,6 +30,6 @@ namespace eFormDashboard.Pn.Services.InterviewsExcelService
     public interface IInterviewsExcelService
     {
         bool WriteInterviewsExportToExcelFile(List<InterviewsExportModel> excelModel, string destFile);
-        string CopyTemplateForNewAccount(string templateId);
+        string CreateFilePath();
     }
 }
