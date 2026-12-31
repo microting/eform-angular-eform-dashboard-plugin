@@ -60,7 +60,7 @@ jobs:
       run: echo ::set-output name=VERSION::$(echo $GITHUB_REF | cut -d / -f 3 | cut -d "v" -f 2)
     - name: Get the frontend version
       id: get_frontend_version
-      run: echo ::set-output name=FRONTENDVERSION::$(cd eform-angular-frontend && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=FRONTENDVERSION::$(cd eform-angular-frontend && git describe --abbrev=0 --tags --match 'v*' | cut -d "v" -f 2)
     - name: Build
       run: dotnet build eform-angular-eform-dashboard-plugin/eFormAPI/Plugins/eFormDashboard.Pn/eFormDashboard.Pn.sln
     - name: Sleep 15 seconds
